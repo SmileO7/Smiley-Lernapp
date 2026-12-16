@@ -25,3 +25,6 @@ dist-ssr
 
 # Firebase-Zwischenspeicher vom Deployen
 .firebase/
+
+# Firebase-Konfiguration (lokal)
+.env
