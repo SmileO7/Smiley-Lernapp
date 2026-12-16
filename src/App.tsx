@@ -3,7 +3,7 @@ import { onAuthStateChanged, signOut } from 'firebase/auth'
 import Anmeldung from './Anmeldung'
 import AufgabenListe from './AufgabenListe'
 import { auth } from './firebase'
-import { mitCloudAbgleichen, nachAbmeldungLeeren } from './speicher'
+import { mitCloudAbgleichen, nachAbmeldungLeeren, offlineWeitermachen } from './speicher'
 import ThemenListe from './ThemenListe'
 import type { Thema } from './themen'
 
@@ -12,6 +12,7 @@ type Zustand = 'laedt' | 'abgemeldet' | 'bereit' | 'fehler'
 function App() {
   const [offen, setOffen] = useState<Thema | null>(null)
   const [zustand, setZustand] = useState<Zustand>('laedt')
+  const [offline, setOffline] = useState(false)
 
   useEffect(
     () =>
@@ -23,10 +24,14 @@ function App() {
         setZustand('laedt')
         try {
           await mitCloudAbgleichen(nutzer.uid)
+          setOffline(false)
           setZustand('bereit')
         } catch (fehler) {
           console.error('Abgleich mit der Cloud fehlgeschlagen', fehler)
-          setZustand('fehler')
+          // Mit dem zuletzt gesicherten Stand weitermachen, wenn dieses Gerät ihn schon hat.
+          const weiter = offlineWeitermachen(nutzer.uid)
+          setOffline(weiter)
+          setZustand(weiter ? 'bereit' : 'fehler')
         }
       }),
     [],
@@ -55,6 +60,11 @@ function App() {
       )}
       {zustand === 'bereit' && (
         <>
+          {offline && (
+            <p className="gedaempft" role="status">
+              Offline: Stand von zuletzt. Änderungen werden beim nächsten Start mit Internet gesichert.
+            </p>
+          )}
           {offen ? (
             <AufgabenListe thema={offen} onZurueck={() => setOffen(null)} />
           ) : (
