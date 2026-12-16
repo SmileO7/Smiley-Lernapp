@@ -1,0 +1,241 @@
+{
+  "themen": [
+    {
+      "name": "Datenbanken",
+      "beschreibung": "Relationale Datenbanken, SQL, Normalisierung (Informatik, Oberstufe)",
+      "aufgaben": [
+        {
+          "typ": "frage",
+          "text": "Was ist der Unterschied zwischen einer Datenbank und einem Datenbankmanagementsystem (DBMS)?",
+          "loesung": "Die Datenbank ist der gespeicherte, geordnete Datenbestand (die Daten selbst). Das DBMS ist die Software, die diese Daten verwaltet: Es speichert, ändert und löscht Daten, beantwortet Abfragen, regelt Zugriffsrechte und sichert die Konsistenz. Beispiele für DBMS: MySQL, PostgreSQL, SQLite."
+        },
+        {
+          "typ": "frage",
+          "text": "Welche Vorteile hat eine Datenbank gegenüber dem Speichern in einzelnen Dateien?",
+          "loesung": "Weniger Redundanz (Daten stehen nur einmal da), Konsistenz und Integrität werden vom System geprüft, mehrere Nutzer können gleichzeitig arbeiten, Zugriffsrechte lassen sich genau steuern, Abfragen sind mit SQL schnell und flexibel möglich, und Daten sind unabhängig von den Programmen, die sie nutzen."
+        },
+        {
+          "typ": "frage",
+          "text": "Was ist ein Primärschlüssel, und welche Eigenschaften muss er haben?",
+          "loesung": "Ein Primärschlüssel ist ein Attribut (oder eine Attributkombination), das jeden Datensatz einer Tabelle eindeutig identifiziert. Er muss eindeutig sein (kein Wert kommt doppelt vor), darf nicht leer sein (nicht NULL) und sollte sich nicht ändern. Beispiel: die Schülernummer sid in der Tabelle schueler."
+        },
+        {
+          "typ": "frage",
+          "text": "Was ist ein Fremdschlüssel, und was bedeutet referentielle Integrität?",
+          "loesung": "Ein Fremdschlüssel ist ein Attribut, das auf den Primärschlüssel einer anderen Tabelle verweist und so eine Beziehung herstellt (z. B. schueler.kid verweist auf klassen.kid). Referentielle Integrität heißt: Jeder Fremdschlüsselwert muss in der verwiesenen Tabelle tatsächlich vorkommen. Man kann also keinen Schüler in eine nicht vorhandene Klasse eintragen und keine Klasse löschen, auf die noch Schüler verweisen."
+        },
+        {
+          "typ": "frage",
+          "text": "Was versteht man unter Redundanz, und welche Anomalien können dadurch entstehen?",
+          "loesung": "Redundanz bedeutet, dass dieselbe Information mehrfach gespeichert ist. Dadurch drohen Anomalien: Änderungsanomalie (eine Information wird nur an einer Stelle geändert, die Kopien widersprechen sich), Einfügeanomalie (ein neuer Eintrag ist nur mit unnötigen Zusatzangaben möglich) und Löschanomalie (beim Löschen eines Datensatzes gehen ungewollt weitere Informationen verloren). Normalisierung vermeidet das."
+        },
+        {
+          "typ": "frage",
+          "text": "Welche Beziehungstypen gibt es im ER-Modell, und wie setzt man sie im Relationenmodell um?",
+          "loesung": "1:1, 1:n und n:m. Bei 1:n bekommt die n-Seite einen Fremdschlüssel auf die 1-Seite (z. B. viele Schüler gehören zu einer Klasse: schueler.kid). Bei 1:1 kann der Fremdschlüssel auf einer der beiden Seiten stehen. Eine n:m-Beziehung braucht eine zusätzliche Verbindungstabelle, die die Primärschlüssel beider Tabellen als Fremdschlüssel enthält (zusammen oft als gemeinsamer Primärschlüssel), z. B. belegung(sid, kursid)."
+        },
+        {
+          "typ": "frage",
+          "text": "Nenne die Bedingungen der 1., 2. und 3. Normalform.",
+          "loesung": "1. Normalform: Alle Attributwerte sind atomar (unteilbar), es gibt keine Wiederholungsgruppen oder Listen in einer Zelle.\n2. Normalform: 1. NF, und jedes Nichtschlüsselattribut hängt vom gesamten Primärschlüssel ab, nicht nur von einem Teil davon (keine partiellen Abhängigkeiten).\n3. Normalform: 2. NF, und kein Nichtschlüsselattribut hängt von einem anderen Nichtschlüsselattribut ab (keine transitiven Abhängigkeiten)."
+        },
+        {
+          "typ": "frage",
+          "text": "Was ist der Unterschied zwischen DDL und DML in SQL? Nenne je zwei Befehle.",
+          "loesung": "DDL (Data Definition Language) legt die Struktur fest: CREATE TABLE, ALTER TABLE, DROP TABLE. DML (Data Manipulation Language) arbeitet mit den Daten: INSERT, UPDATE, DELETE. Die Abfrage mit SELECT wird oft als eigener Teil (DQL) gezählt oder zur DML gerechnet."
+        },
+        {
+          "typ": "frage",
+          "text": "Was ist der Unterschied zwischen WHERE und HAVING?",
+          "loesung": "WHERE filtert einzelne Datensätze vor der Gruppierung. HAVING filtert Gruppen nach der Gruppierung mit GROUP BY, meist anhand einer Aggregatfunktion. Beispiel: HAVING COUNT(*) > 2 geht mit HAVING, aber nicht mit WHERE."
+        },
+        {
+          "typ": "frage",
+          "text": "Was ist der Unterschied zwischen INNER JOIN und LEFT JOIN?",
+          "loesung": "INNER JOIN liefert nur Datensätze, für die es auf beiden Seiten einen passenden Partner gibt. LEFT JOIN liefert alle Datensätze der linken Tabelle und ergänzt passende Werte der rechten Tabelle; gibt es keinen Partner, stehen dort NULL-Werte. Mit LEFT JOIN findet man z. B. Schüler ohne Note."
+        },
+        {
+          "typ": "frage",
+          "text": "Was ist eine Transaktion, und wofür steht ACID?",
+          "loesung": "Eine Transaktion fasst mehrere Datenbankoperationen zu einer Einheit zusammen, die ganz oder gar nicht ausgeführt wird (Beispiel: Überweisung = abbuchen und gutschreiben). ACID: Atomicity (alles oder nichts), Consistency (die Datenbank bleibt in einem gültigen Zustand), Isolation (gleichzeitige Transaktionen stören sich nicht) und Durability (bestätigte Änderungen bleiben dauerhaft gespeichert)."
+        },
+        {
+          "typ": "frage",
+          "text": "Welche Grundsätze des Datenschutzes sind bei der Speicherung personenbezogener Daten wichtig?",
+          "loesung": "Zum Beispiel Zweckbindung (Daten nur für den vorher genannten Zweck verwenden), Datenminimierung (nur speichern, was wirklich nötig ist), Richtigkeit (Daten aktuell halten), Speicherbegrenzung (nicht länger speichern als nötig) sowie Integrität und Vertraulichkeit (vor unbefugtem Zugriff schützen). Diese Grundsätze stehen in der Datenschutz-Grundverordnung (DSGVO)."
+        },
+        {
+          "typ": "rechnung",
+          "text": "Gegeben:\nklassen(kid, bezeichnung): (1, 10a), (2, 10b), (3, 11a)\nschueler(sid, name, kid): (1, Anna, 1), (2, Ben, 1), (3, Clara, 2), (4, David, 2), (5, Emma, 2), (6, Felix, 3)\n\nSchreibe eine SQL-Abfrage, die die Namen aller Schüler der Klasse mit der kid 2 ausgibt.",
+          "loesung": "SELECT name FROM schueler WHERE kid = 2;\n\nErgebnis:\nClara\nDavid\nEmma\n\nWHERE filtert die Datensätze nach der Bedingung kid = 2."
+        },
+        {
+          "typ": "rechnung",
+          "text": "Gegeben:\nschueler(sid, name, kid): (1, Anna, 1), (2, Ben, 1), (3, Clara, 2), (4, David, 2), (5, Emma, 2), (6, Felix, 3)\n\nGib alle Schülernamen alphabetisch absteigend (Z bis A) aus.",
+          "loesung": "SELECT name FROM schueler ORDER BY name DESC;\n\nErgebnis:\nFelix\nEmma\nDavid\nClara\nBen\nAnna\n\nORDER BY sortiert, DESC bedeutet absteigend (ohne Angabe wird aufsteigend sortiert)."
+        },
+        {
+          "typ": "rechnung",
+          "text": "Gegeben:\nklassen(kid, bezeichnung): (1, 10a), (2, 10b), (3, 11a)\nschueler(sid, name, kid): (1, Anna, 1), (2, Ben, 1), (3, Clara, 2), (4, David, 2), (5, Emma, 2), (6, Felix, 3)\n\nGib zu jedem Schüler den Namen und die Bezeichnung seiner Klasse aus.",
+          "loesung": "SELECT s.name, k.bezeichnung FROM schueler s JOIN klassen k ON s.kid = k.kid;\n\nErgebnis:\nAnna | 10a\nBen | 10a\nClara | 10b\nDavid | 10b\nEmma | 10b\nFelix | 11a\n\nDer JOIN verknüpft die Tabellen über den Fremdschlüssel: s.kid = k.kid. Ohne die Bedingung nach ON entstünde ein Kreuzprodukt."
+        },
+        {
+          "typ": "rechnung",
+          "text": "Gegeben:\nklassen(kid, bezeichnung): (1, 10a), (2, 10b), (3, 11a)\nschueler(sid, name, kid): (1, Anna, 1), (2, Ben, 1), (3, Clara, 2), (4, David, 2), (5, Emma, 2), (6, Felix, 3)\n\nWie viele Schüler hat jede Klasse? Gib die Klassenbezeichnung und die Anzahl aus.",
+          "loesung": "SELECT k.bezeichnung, COUNT(*) AS anzahl FROM klassen k JOIN schueler s ON s.kid = k.kid GROUP BY k.bezeichnung;\n\nErgebnis:\n10a | 2\n10b | 3\n11a | 1\n\nGROUP BY bildet je Klasse eine Gruppe, COUNT(*) zählt die Datensätze pro Gruppe."
+        },
+        {
+          "typ": "rechnung",
+          "text": "Gegeben:\nnoten(sid, fach, note): (1, Mathe, 1), (1, Deutsch, 2), (2, Mathe, 3), (2, Deutsch, 2), (3, Mathe, 2), (3, Informatik, 1), (4, Informatik, 4), (5, Mathe, 2), (5, Informatik, 2), (6, Informatik, 3)\n\nBerechne mit SQL den Notendurchschnitt im Fach Mathe und kontrolliere das Ergebnis von Hand.",
+          "loesung": "SELECT AVG(note) FROM noten WHERE fach = 'Mathe';\n\nErgebnis: 2\n\nKontrolle von Hand: Die Mathe-Noten sind 1, 3, 2 und 2. Summe 8, geteilt durch 4 Noten ergibt 2."
+        },
+        {
+          "typ": "rechnung",
+          "text": "Gegeben:\nschueler(sid, name, kid): (1, Anna, 1), (2, Ben, 1), (3, Clara, 2), (4, David, 2), (5, Emma, 2), (6, Felix, 3)\nnoten(sid, fach, note): (1, Mathe, 1), (1, Deutsch, 2), (2, Mathe, 3), (2, Deutsch, 2), (3, Mathe, 2), (3, Informatik, 1), (4, Informatik, 4), (5, Mathe, 2), (5, Informatik, 2), (6, Informatik, 3)\n\nWelche Schüler haben einen Notendurchschnitt von 2 oder besser (also höchstens 2)? Gib Namen und Durchschnitt aus.",
+          "loesung": "SELECT s.name, AVG(n.note) FROM schueler s JOIN noten n ON n.sid = s.sid GROUP BY s.sid, s.name HAVING AVG(n.note) <= 2;\n\nErgebnis:\nAnna | 1,50\nClara | 1,50\nEmma | 2\n\nDer Durchschnitt wird erst nach dem Gruppieren bekannt. Deshalb filtert hier HAVING, nicht WHERE."
+        },
+        {
+          "typ": "rechnung",
+          "text": "Gegeben:\nschueler(sid, name, kid): (1, Anna, 1), (2, Ben, 1), (3, Clara, 2), (4, David, 2), (5, Emma, 2), (6, Felix, 3)\nnoten(sid, fach, note): (1, Mathe, 1), (1, Deutsch, 2), (2, Mathe, 3), (2, Deutsch, 2), (3, Mathe, 2), (3, Informatik, 1), (4, Informatik, 4), (5, Mathe, 2), (5, Informatik, 2), (6, Informatik, 3)\n\nWelche Schüler haben keine Note im Fach Mathe? Schreibe die Abfrage mit einer Unterabfrage.",
+          "loesung": "SELECT name FROM schueler WHERE sid NOT IN (SELECT sid FROM noten WHERE fach = 'Mathe');\n\nErgebnis:\nDavid\nFelix\n\nDie innere Abfrage liefert die sid aller Schüler mit einer Mathe-Note (1, 2, 3, 5). Die äußere Abfrage gibt alle übrigen Schüler aus."
+        },
+        {
+          "typ": "rechnung",
+          "text": "Gegeben:\nklassen(kid, bezeichnung): (1, 10a), (2, 10b), (3, 11a)\nschueler(sid, name, kid): (1, Anna, 1), (2, Ben, 1), (3, Clara, 2), (4, David, 2), (5, Emma, 2), (6, Felix, 3)\n\nWie viele Zeilen liefert SELECT * FROM schueler, klassen; (ohne Bedingung)? Wie viele liefert dieselbe Abfrage mit der Bedingung WHERE schueler.kid = klassen.kid?",
+          "loesung": "Ohne Bedingung entsteht das Kreuzprodukt: jeder der 6 Schüler wird mit jeder der 3 Klassen kombiniert, also 6 · 3 = 18 Zeilen.\nMit der Bedingung bleiben nur die Kombinationen, die zusammengehören: jeder Schüler hat genau eine Klasse, also 6 Zeilen."
+        },
+        {
+          "typ": "rechnung",
+          "text": "Gegeben:\nnoten(sid, fach, note): (1, Mathe, 1), (1, Deutsch, 2), (2, Mathe, 3), (2, Deutsch, 2), (3, Mathe, 2), (3, Informatik, 1), (4, Informatik, 4), (5, Mathe, 2), (5, Informatik, 2), (6, Informatik, 3)\n\nBen verbessert seine Mathe-Note auf 2, und alle Deutsch-Noten werden gelöscht. Schreibe die zwei SQL-Befehle und gib an, wie viele Zeilen die Tabelle noten danach hat.",
+          "loesung": "UPDATE noten SET note = 2 WHERE sid = 2 AND fach = 'Mathe';\nDELETE FROM noten WHERE fach = 'Deutsch';\n\nVorher: 10 Zeilen. Gelöscht werden die beiden Deutsch-Noten (von Anna und Ben), also bleiben 8 Zeilen. Bens Mathe-Note ist jetzt 2.\nWichtig: Ohne WHERE würde UPDATE bzw. DELETE alle Zeilen der Tabelle betreffen."
+        },
+        {
+          "typ": "rechnung",
+          "text": "Gegeben ist die Tabelle\nbestellung(bnr, artikelnr, datum, kundenr, kundenname, kundenort, artikelname, menge)\nmit dem Primärschlüssel (bnr, artikelnr). Eine Bestellung hat ein Datum und gehört zu einem Kunden, enthält aber mehrere Artikel.\n\nÜberführe die Tabelle in die 3. Normalform.",
+          "loesung": "Abhängigkeiten:\nbnr → datum, kundenr (hängt nur von einem Teil des Schlüssels ab: partielle Abhängigkeit, verletzt die 2. NF)\nartikelnr → artikelname (ebenfalls partiell)\nkundenr → kundenname, kundenort (transitiv über kundenr, verletzt die 3. NF)\n(bnr, artikelnr) → menge (hängt vom ganzen Schlüssel ab, bleibt)\n\nErgebnis in 3. Normalform:\nkunde(kundenr, kundenname, kundenort)\nbestellung(bnr, datum, kundenr)\nartikel(artikelnr, artikelname)\nbestellposition(bnr, artikelnr, menge)\n\nFremdschlüssel: bestellung.kundenr → kunde.kundenr, bestellposition.bnr → bestellung.bnr, bestellposition.artikelnr → artikel.artikelnr."
+        }
+      ]
+    },
+    {
+      "name": "Netzwerke",
+      "beschreibung": "Schichtenmodelle, Protokolle, IP-Adressen und Subnetze (Informatik, Oberstufe)",
+      "aufgaben": [
+        {
+          "typ": "frage",
+          "text": "Welche Schichten hat das TCP/IP-Modell, und was ist je Schicht die Aufgabe?",
+          "loesung": "Vier Schichten (von oben nach unten):\nAnwendungsschicht: Protokolle der Programme, z. B. HTTP, SMTP, DNS.\nTransportschicht: Ende-zu-Ende-Verbindung zwischen Programmen, mit TCP oder UDP und Portnummern.\nInternetschicht (Vermittlungsschicht): Adressierung und Wegewahl mit IP, Router arbeiten hier.\nNetzzugangsschicht: Übertragung im lokalen Netz über Kabel oder Funk, z. B. Ethernet mit MAC-Adressen."
+        },
+        {
+          "typ": "frage",
+          "text": "Nenne die sieben Schichten des OSI-Modells von oben nach unten.",
+          "loesung": "7 Anwendung, 6 Darstellung, 5 Sitzung, 4 Transport, 3 Vermittlung, 2 Sicherung, 1 Bitübertragung.\nMerkhilfe: Die Schichten 5 bis 7 entsprechen zusammen der Anwendungsschicht des TCP/IP-Modells."
+        },
+        {
+          "typ": "frage",
+          "text": "Worin unterscheiden sich TCP und UDP?",
+          "loesung": "TCP ist verbindungsorientiert und zuverlässig: Verbindungsaufbau, Bestätigungen, erneutes Senden verlorener Pakete, richtige Reihenfolge. Das kostet etwas Zeit. Es wird z. B. für Webseiten und E-Mail verwendet.\nUDP ist verbindungslos und ohne Garantie: schneller und mit weniger Aufwand, aber Pakete können verloren gehen oder vertauscht ankommen. Es wird z. B. für Streaming, Online-Spiele und DNS-Anfragen verwendet."
+        },
+        {
+          "typ": "frage",
+          "text": "Wofür ist das DNS zuständig?",
+          "loesung": "Das Domain Name System übersetzt Namen wie www.beispiel.de in IP-Adressen (Namensauflösung), weil Rechner mit Adressen arbeiten und Menschen sich Namen besser merken. Es ist wie ein verteiltes Telefonbuch des Internets."
+        },
+        {
+          "typ": "frage",
+          "text": "Was macht ein DHCP-Server?",
+          "loesung": "Der DHCP-Server weist Geräten im Netz beim Anmelden automatisch eine IP-Adresse zu, meist zusammen mit Subnetzmaske, Standardgateway und DNS-Server. So muss niemand die Adressen von Hand einstellen, und doppelte Adressen werden vermieden."
+        },
+        {
+          "typ": "frage",
+          "text": "Was ist der Unterschied zwischen HTTP und HTTPS, und welche Standard-Ports gehören dazu?",
+          "loesung": "HTTP überträgt Webseiten unverschlüsselt (Standard-Port 80). HTTPS überträgt sie zusätzlich verschlüsselt mit TLS (Standard-Port 443), sodass Mitlesen und Verändern der Daten auf dem Weg verhindert wird und die Identität der Webseite über ein Zertifikat geprüft wird."
+        },
+        {
+          "typ": "frage",
+          "text": "Was ist der Unterschied zwischen dem Client-Server-Modell und einem Peer-to-Peer-Netz?",
+          "loesung": "Im Client-Server-Modell stellt ein Server zentral Dienste bereit, und Clients fragen sie an (z. B. Webserver und Browser). Das ist leichter zu verwalten und abzusichern, der Server ist aber ein Engpass und ein Ausfallrisiko. Im Peer-to-Peer-Netz sind alle Teilnehmer gleichberechtigt und stellen selbst Dienste bereit und nutzen sie (z. B. Tauschbörsen). Es gibt keinen zentralen Ausfallpunkt, aber Verwaltung und Sicherheit sind schwieriger."
+        },
+        {
+          "typ": "frage",
+          "text": "Worin unterscheiden sich Hub, Switch und Router?",
+          "loesung": "Ein Hub gibt jedes Signal an alle angeschlossenen Geräte weiter (arbeitet auf Schicht 1, kaum noch in Gebrauch). Ein Switch kennt die MAC-Adressen der Geräte und leitet Daten gezielt nur an den richtigen Anschluss weiter (Schicht 2). Ein Router verbindet verschiedene Netze miteinander und wählt anhand der IP-Adresse den Weg (Schicht 3)."
+        },
+        {
+          "typ": "frage",
+          "text": "Welche Vor- und Nachteile hat die Sterntopologie?",
+          "loesung": "Vorteile: Fällt ein Endgerät oder Kabel aus, läuft der Rest weiter; leicht erweiterbar; einfache Fehlersuche. Nachteile: Fällt der zentrale Switch aus, ist das ganze Netz tot; es wird viel Kabel gebraucht. Sie ist heute die übliche Topologie in lokalen Netzen."
+        },
+        {
+          "typ": "frage",
+          "text": "Was ist der Unterschied zwischen einer MAC-Adresse und einer IP-Adresse?",
+          "loesung": "Die MAC-Adresse (48 Bit) ist die feste, weltweit eindeutige Hardwareadresse der Netzwerkkarte und wird im lokalen Netz (Schicht 2) benutzt. Die IP-Adresse wird einem Gerät je nach Netz zugewiesen, ist veränderbar und dient der Wegewahl zwischen Netzen (Schicht 3)."
+        },
+        {
+          "typ": "frage",
+          "text": "Was ist der Unterschied zwischen symmetrischer und asymmetrischer Verschlüsselung?",
+          "loesung": "Symmetrisch: Sender und Empfänger benutzen denselben geheimen Schlüssel zum Ver- und Entschlüsseln. Das ist schnell, aber der Schlüssel muss sicher ausgetauscht werden. Asymmetrisch: Es gibt ein Schlüsselpaar aus öffentlichem und privatem Schlüssel. Man verschlüsselt mit dem öffentlichen Schlüssel des Empfängers, und nur dessen privater Schlüssel entschlüsselt. Das löst das Austauschproblem, ist aber langsamer. In der Praxis (z. B. HTTPS) nutzt man beides kombiniert."
+        },
+        {
+          "typ": "frage",
+          "text": "Was ist die Aufgabe einer Firewall?",
+          "loesung": "Eine Firewall filtert den Datenverkehr zwischen Netzen (z. B. Heimnetz und Internet) nach festgelegten Regeln, etwa nach IP-Adressen, Ports und Protokollen, und blockiert unerwünschte Verbindungen. Sie schützt vor unbefugtem Zugriff von außen, ersetzt aber keinen Virenschutz und keine vorsichtige Nutzung."
+        },
+        {
+          "typ": "frage",
+          "text": "Was ist ein Datenpaket, und woraus besteht es grob?",
+          "loesung": "Daten werden zur Übertragung in kleine Pakete zerlegt. Ein Paket besteht aus dem Header (Steuerinformationen wie Absender- und Zieladresse, Portnummern, Reihenfolgenummer) und den Nutzdaten (Payload). Jedes Paket kann einen eigenen Weg nehmen; der Empfänger setzt die Pakete wieder in der richtigen Reihenfolge zusammen."
+        },
+        {
+          "typ": "rechnung",
+          "text": "Wandle die IPv4-Adresse 192.168.10.5 in die Dualschreibweise um (je Block 8 Bit).",
+          "loesung": "Jedes Dezimalzahl-Oktett einzeln in Binärzahlen umrechnen:\n192 = 128 + 64 → 11000000\n168 = 128 + 32 + 8 → 10101000\n10 = 8 + 2 → 00001010\n5 = 4 + 1 → 00000101\n\nErgebnis: 11000000.10101000.00001010.00000101"
+        },
+        {
+          "typ": "rechnung",
+          "text": "Die Subnetzmaske lautet 11111111.11111111.11111000.00000000. Gib sie dezimal an und nenne die Kurzschreibweise (Präfixlänge).",
+          "loesung": "Dritter Block: 11111000 = 128 + 64 + 32 + 16 + 8 = 248. Die anderen Blöcke sind 255 bzw. 0.\n\nDezimal: 255.255.248.0\nEinsen insgesamt: 8 + 8 + 5 = 21, also die Kurzschreibweise /21."
+        },
+        {
+          "typ": "rechnung",
+          "text": "Gib für die Präfixlänge /26 die Subnetzmaske in Dezimalschreibweise an und berechne, wie viele Hosts im Netz adressierbar sind.",
+          "loesung": "/26 bedeutet 26 Einsen: 11111111.11111111.11111111.11000000 → 255.255.255.192.\nFür den Hostanteil bleiben 32 − 26 = 6 Bit. Es gibt $2^6 = 64$ Adressen. Davon sind die Netzadresse und die Broadcast-Adresse nicht für Geräte nutzbar: $64 - 2 = 62$ Hosts."
+        },
+        {
+          "typ": "rechnung",
+          "text": "Ein Rechner hat die Adresse 192.168.10.77/26. Bestimme Netzadresse, Broadcast-Adresse und den Bereich der Hostadressen.",
+          "loesung": "/26 → Subnetzmaske 255.255.255.192, die Netze sind 64 Adressen groß (im letzten Block in Schritten von 64: 0, 64, 128, 192).\nDie 77 liegt zwischen 64 und 127, also im Netz, das bei 64 beginnt.\n\nNetzadresse: 192.168.10.64\nBroadcast-Adresse: 192.168.10.127\nHostadressen: 192.168.10.65 bis 192.168.10.126 (62 Hosts)"
+        },
+        {
+          "typ": "rechnung",
+          "text": "Wie viele Hosts kann man in einem Netz mit der Präfixlänge /27 adressieren? Und wie viele bei /22?",
+          "loesung": "Formel: Hosts $= 2^n - 2$ mit n = Anzahl der Hostbits (32 minus Präfixlänge). Das „minus 2“ gilt für die Netzadresse und die Broadcast-Adresse.\n\n/27: n = 5, also $2^5 - 2 = 32 - 2 = 30$ Hosts.\n/22: n = 10, also $2^{10} - 2 = 1024 - 2 = 1022$ Hosts."
+        },
+        {
+          "typ": "rechnung",
+          "text": "Liegen die Rechner 10.0.5.20 und 10.0.4.200 mit der Maske /23 im selben Netz? Und wie ist es mit 10.0.6.1?",
+          "loesung": "/23 → Maske 255.255.254.0. Im dritten Block ist die Schrittweite 2 (256 − 254), die Netze beginnen bei 0, 2, 4, 6, …\n10.0.5.20: dritter Block 5 liegt im Netz ab 4 → Netz 10.0.4.0/23\n10.0.4.200: dritter Block 4 → ebenfalls Netz 10.0.4.0/23\nJa, die beiden liegen im selben Netz und können ohne Router direkt miteinander kommunizieren.\n10.0.6.1: dritter Block 6 → Netz 10.0.6.0/23, also ein anderes Netz. Hier wäre ein Router nötig."
+        },
+        {
+          "typ": "rechnung",
+          "text": "Das Netz 192.168.1.0/24 soll in vier gleich große Subnetze geteilt werden. Welche Präfixlänge brauchst du, und wie lauten die Netz- und Broadcast-Adressen der Subnetze?",
+          "loesung": "Für 4 Subnetze braucht man 2 zusätzliche Bit ($2^2 = 4$). Aus /24 wird /26 (Maske 255.255.255.192), jedes Subnetz hat 64 Adressen, davon 62 für Hosts.\n\nSubnetz 1: 192.168.1.0/26, Hosts 192.168.1.1 bis 192.168.1.62, Broadcast 192.168.1.63\nSubnetz 2: 192.168.1.64/26, Hosts 192.168.1.65 bis 192.168.1.126, Broadcast 192.168.1.127\nSubnetz 3: 192.168.1.128/26, Hosts 192.168.1.129 bis 192.168.1.190, Broadcast 192.168.1.191\nSubnetz 4: 192.168.1.192/26, Hosts 192.168.1.193 bis 192.168.1.254, Broadcast 192.168.1.255"
+        },
+        {
+          "typ": "rechnung",
+          "text": "In einem Büro sollen 50 Geräte in ein gemeinsames Netz. Welche Präfixlänge ist mindestens nötig, damit alle Geräte adressiert werden können, wenn das Netz möglichst klein sein soll?",
+          "loesung": "Gesucht ist das kleinste n mit $2^n - 2 \\geq 50$.\nn = 5: $2^5 - 2 = 30$ (zu wenig)\nn = 6: $2^6 - 2 = 62$ (reicht)\n\nEs sind also 6 Hostbits nötig. Präfixlänge: 32 − 6 = /26 (Maske 255.255.255.192)."
+        },
+        {
+          "typ": "rechnung",
+          "text": "Eine Datei mit 25 MB (Megabyte) wird über eine Verbindung mit 100 Mbit/s übertragen. Wie lange dauert das im Idealfall?",
+          "loesung": "1 Byte = 8 Bit, also 25 MB = 25 · 8 = 200 Mbit.\nZeit = Datenmenge / Übertragungsrate = 200 Mbit / 100 Mbit/s = 2 Sekunden.\nIn der Praxis dauert es länger, weil auch Header, Wartezeiten und Fehlerkorrektur Zeit kosten."
+        },
+        {
+          "typ": "rechnung",
+          "text": "Wie viele verschiedene IPv4-Adressen gibt es insgesamt, und warum wird das knapp?",
+          "loesung": "Eine IPv4-Adresse hat 32 Bit, also gibt es $2^{32} = 4\\,294\\,967\\,296$ verschiedene Adressen, etwa 4,3 Milliarden. Das ist weniger als die Zahl der Geräte weltweit. Gegenmaßnahmen: private Adressen mit NAT und der Nachfolger IPv6 mit 128 Bit."
+        }
+      ]
+    }
+  ]
+}
