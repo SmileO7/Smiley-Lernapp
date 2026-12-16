@@ -8,7 +8,7 @@ import {
 import {
   aufgabenStatus,
   fortschritt,
-  offeneAufgaben,
+  faelligeAufgaben,
   type Status,
 } from './fortschritt'
 import FormelFeld, { FormelLeiste, type FormelFeldHandle } from './FormelFeld'
@@ -131,7 +131,7 @@ export default function AufgabenListe({
 
   const aufgaben = alle.filter((a) => a.themaId === thema.id)
   const stand = fortschritt(aufgaben, versuche)
-  const offene = offeneAufgaben(aufgaben, versuche)
+  const faellige = faelligeAufgaben(aufgaben, versuche)
 
   function rundeBeenden() {
     setVersuche(versucheLaden())
@@ -196,10 +196,10 @@ export default function AufgabenListe({
         </button>
         <button
           type="button"
-          onClick={() => setRunde(offene)}
-          disabled={offene.length === 0}
+          onClick={() => setRunde(faellige)}
+          disabled={faellige.length === 0}
         >
-          Offene üben ({offene.length})
+          Fällige üben ({faellige.length})
         </button>
       </div>
       <h2>{thema.name}</h2>
