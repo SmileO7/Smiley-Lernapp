@@ -8,9 +8,13 @@ const THEMEN = 'lern-app-themen'
 const AUFGABEN = 'lern-app-aufgaben'
 const VERSUCHE = 'lern-app-versuche'
 const SYNC_NUTZER = 'lern-app-sync-nutzer'
+// Gesetzt, wenn lokale Änderungen noch nicht in der Cloud angekommen sind (z. B. offline geändert).
+const UNGESICHERT = 'lern-app-ungesichert'
 
 // Wer angemeldet ist, dessen Änderungen gehen beim Speichern zusätzlich in die Cloud.
 let nutzer: string | null = null
+// Ohne Verbindung gestartet: nur lokal speichern und merken, dass noch nachgesichert werden muss.
+let offline = false
 
 function laden<T>(schluessel: string): T[] {
   try {
@@ -24,10 +28,13 @@ function laden<T>(schluessel: string): T[] {
 
 function speichern<T>(schluessel: string, name: ListenName, liste: T[]): void {
   localStorage.setItem(schluessel, JSON.stringify(liste))
-  if (nutzer) {
-    cloudSpeichern(nutzer, name, liste).catch((fehler) =>
-      console.error(`Speichern in der Cloud fehlgeschlagen (${name})`, fehler),
-    )
+  if (offline) {
+    localStorage.setItem(UNGESICHERT, '1')
+  } else if (nutzer) {
+    cloudSpeichern(nutzer, name, liste).catch((fehler) => {
+      localStorage.setItem(UNGESICHERT, '1')
+      console.error(`Speichern in der Cloud fehlgeschlagen (${name})`, fehler)
+    })
   }
 }
 
@@ -60,6 +67,7 @@ export function versucheSpeichern(liste: Versuch[]): void {
 // danach ist die Cloud maßgeblich.
 export async function mitCloudAbgleichen(uid: string): Promise<void> {
   const ersterAbgleich = localStorage.getItem(SYNC_NUTZER) !== uid
+  const ungesichert = localStorage.getItem(UNGESICHERT) !== null
   const listen: { schluessel: string; name: ListenName; id: (e: never) => string }[] = [
     { schluessel: THEMEN, name: 'themen', id: (e: Thema) => e.id },
     { schluessel: AUFGABEN, name: 'aufgaben', id: (e: Aufgabe) => e.id },
@@ -71,20 +79,34 @@ export async function mitCloudAbgleichen(uid: string): Promise<void> {
     const ergebnis =
       cloud === null
         ? lokal
-        : ersterAbgleich
-          ? zusammenfuehren(cloud, lokal, id as (e: unknown) => string)
-          : cloud
+        : ungesichert
+          ? zusammenfuehren(lokal, cloud, id as (e: unknown) => string)
+          : ersterAbgleich
+            ? zusammenfuehren(cloud, lokal, id as (e: unknown) => string)
+            : cloud
     localStorage.setItem(schluessel, JSON.stringify(ergebnis))
-    if (cloud === null || (ersterAbgleich && ergebnis.length !== cloud.length)) {
+    if (cloud === null || ungesichert || (ersterAbgleich && ergebnis.length !== cloud.length)) {
       await cloudSpeichern(uid, name, ergebnis)
     }
   }
   localStorage.setItem(SYNC_NUTZER, uid)
+  localStorage.removeItem(UNGESICHERT)
+  offline = false
   nutzer = uid
+}
+
+// Wenn der Abgleich am Start nicht klappt: mit der lokalen Kopie weitermachen,
+// aber nur, wenn dieses Gerät für diesen Nutzer schon einmal abgeglichen hat.
+export function offlineWeitermachen(uid: string): boolean {
+  if (localStorage.getItem(SYNC_NUTZER) !== uid) return false
+  offline = true
+  nutzer = null
+  return true
 }
 
 // Beim Abmelden: Cloud-Schreiben beenden und die lokale Kopie leeren (die Daten bleiben in der Cloud).
 export function nachAbmeldungLeeren(): void {
   nutzer = null
-  for (const k of [THEMEN, AUFGABEN, VERSUCHE, SYNC_NUTZER]) localStorage.removeItem(k)
+  offline = false
+  for (const k of [THEMEN, AUFGABEN, VERSUCHE, SYNC_NUTZER, UNGESICHERT]) localStorage.removeItem(k)
 }
