@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { Aufgabe } from './aufgaben'
 import {
   aufgabenStatus,
+  faelligeAufgaben,
   fortschritt,
   offeneAufgaben,
 } from './fortschritt'
@@ -133,5 +134,63 @@ describe('offeneAufgaben', () => {
   it('ist leer, wenn alles sitzt', () => {
     const versuche = [...folge('A', true, true), ...folge('B', true, true)]
     expect(offeneAufgaben([A, B], versuche)).toEqual([])
+  })
+})
+
+describe('faelligeAufgaben', () => {
+  const TAG = 24 * 60 * 60 * 1000
+  const START = 1_000_000_000_000
+  // Serie von Antworten, der letzte Versuch liegt bei START
+  const serie = (id: string, ...ergebnisse: boolean[]): Versuch[] =>
+    ergebnisse.map((richtig, i) => ({
+      aufgabeId: id,
+      zeitpunkt: START - (ergebnisse.length - 1 - i) * 1000,
+      richtig,
+    }))
+  const ids = (liste: Aufgabe[]) => liste.map((a) => a.id)
+
+  it('neue Aufgaben sind sofort fällig', () => {
+    expect(ids(faelligeAufgaben([A], [], START))).toEqual(['A'])
+  })
+
+  it('nach einem "Nochmal" ist die Aufgabe sofort wieder fällig', () => {
+    expect(ids(faelligeAufgaben([A], serie('A', true, true, false), START))).toEqual(['A'])
+  })
+
+  it('nach 1 Richtig in Folge ist sie nach 1 Tag wieder dran', () => {
+    const v = serie('A', true)
+    expect(faelligeAufgaben([A], v, START + TAG - 1)).toEqual([])
+    expect(ids(faelligeAufgaben([A], v, START + TAG))).toEqual(['A'])
+  })
+
+  it('nach 2 Richtig in Folge nach 3 Tagen', () => {
+    const v = serie('A', false, true, true)
+    expect(faelligeAufgaben([A], v, START + 3 * TAG - 1)).toEqual([])
+    expect(ids(faelligeAufgaben([A], v, START + 3 * TAG))).toEqual(['A'])
+  })
+
+  it('nach 3 und 4 Richtig in Folge nach 7 und 14 Tagen', () => {
+    const drei = serie('A', true, true, true)
+    expect(faelligeAufgaben([A], drei, START + 7 * TAG - 1)).toEqual([])
+    expect(ids(faelligeAufgaben([A], drei, START + 7 * TAG))).toEqual(['A'])
+    const vier = serie('A', true, true, true, true)
+    expect(faelligeAufgaben([A], vier, START + 14 * TAG - 1)).toEqual([])
+    expect(ids(faelligeAufgaben([A], vier, START + 14 * TAG))).toEqual(['A'])
+  })
+
+  it('ab 5 Richtig in Folge bleibt die Pause bei 30 Tagen', () => {
+    const v = serie('A', true, true, true, true, true, true, true)
+    expect(faelligeAufgaben([A], v, START + 30 * TAG - 1)).toEqual([])
+    expect(ids(faelligeAufgaben([A], v, START + 30 * TAG))).toEqual(['A'])
+  })
+
+  it('zählt nur die Richtig-Serie am Ende, ältere Fehler stören nicht', () => {
+    const v = serie('A', false, false, true, true)
+    expect(faelligeAufgaben([A], v, START + 2 * TAG)).toEqual([])
+  })
+
+  it('behält die Reihenfolge und ignoriert Versuche anderer Aufgaben', () => {
+    const v = [...serie('B', true), ...serie('C', false)]
+    expect(ids(faelligeAufgaben([A, B, C], v, START + 1000))).toEqual(['A', 'C'])
   })
 })

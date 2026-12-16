@@ -39,3 +39,25 @@ export function offeneAufgaben(
 ): Aufgabe[] {
   return aufgaben.filter((a) => aufgabenStatus(a.id, versuche) !== 'sitzt')
 }
+
+const TAG = 24 * 60 * 60 * 1000
+// Pause bis zur nächsten Wiederholung, je nach Anzahl "Richtig" in Folge (ab 5 immer 30 Tage).
+const PAUSE_TAGE = [0, 1, 3, 7, 14, 30]
+
+// Neue Aufgaben und Aufgaben, deren Pause seit dem letzten Versuch vorbei ist.
+export function faelligeAufgaben(
+  aufgaben: Aufgabe[],
+  versuche: Versuch[],
+  jetzt: number = Date.now(),
+): Aufgabe[] {
+  return aufgaben.filter((a) => {
+    const eigene = versuche
+      .filter((v) => v.aufgabeId === a.id)
+      .sort((x, y) => x.zeitpunkt - y.zeitpunkt)
+    if (eigene.length === 0) return true
+    let inFolge = 0
+    for (let i = eigene.length - 1; i >= 0 && eigene[i].richtig; i--) inFolge++
+    const pause = PAUSE_TAGE[Math.min(inFolge, PAUSE_TAGE.length - 1)] * TAG
+    return jetzt >= eigene[eigene.length - 1].zeitpunkt + pause
+  })
+}
