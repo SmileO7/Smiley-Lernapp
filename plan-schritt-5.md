@@ -1,3 +1,5 @@
+> **Überholt:** Dieser Plan (Supabase) wurde nicht umgesetzt. Login und Sync laufen mit Firebase, siehe `design-lern-app.md`.
+
 # Schritt 5: Login und Sync mit Supabase – Plan
 
 **Ziel:** Man meldet sich mit E-Mail und Passwort an. Themen, Aufgaben und Bewertungen liegen in einer Datenbank bei Supabase statt im Browser. Am PC und am Handy siehst du denselben Stand.

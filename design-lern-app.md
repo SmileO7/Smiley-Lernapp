@@ -1,6 +1,6 @@
 # Lern-App – Entwurf
 
-Stand: 2026-12-16 · Status: wartet auf Freigabe
+Stand: 2026-12-16 · Status: umgesetzt und live unter https://smiley-lernapp.web.app
 
 ## Wozu
 Eine interaktive Lern-App, in der man **selbst Themen anlegt und mit Inhalten füllt**.
@@ -35,9 +35,9 @@ Von dir: Web-App mit Sync (B+C), Eingabe per Tastatur, Musterlösung zum Verglei
 
 Meine Vorschläge (änderbar):
 - **React + Vite** für die Oberfläche, mobilfreundlich.
-- **Supabase** für Datenbank, Login und Sync (kostenloser Tarif).
+- **Firebase** für Login (Authentication), Datenbank (Firestore, Standort Frankfurt) und Sync (kostenloser Tarif). Ursprünglich war Supabase vorgesehen, geändert auf Wunsch.
 - **KaTeX** für die Formeldarstellung.
-- Kostenloses Hosting, damit du die App per Link öffnest.
+- **Firebase Hosting**, damit du die App per Link öffnest.
 - **Eigene Bewertung nach dem Aufdecken** („Richtig" / „Nochmal"), damit die App deinen Fortschritt speichern kann.
 - **Einfacher Login** (E-Mail), damit deine Daten privat bleiben, auch wenn du allein bist.
 
@@ -51,9 +51,9 @@ Meine Vorschläge (änderbar):
 2. Themen anlegen/ändern/löschen (erstmal lokal).
 3. Aufgaben anlegen mit Formel-Anzeige.
 4. Üben-Modus mit Aufdecken und Bewerten.
-5. Login und Sync mit Supabase (du legst dafür einen kostenlosen Account an).
-6. Veröffentlichen, am Handy testen.
+5. Login und Sync mit Firebase (du legst dafür das Projekt in der Firebase-Konsole an). Die Zugriffsregeln stehen in `firestore.rules`: jeder sieht nur seinen eigenen Bereich `users/<ID>`.
+6. Veröffentlichen mit `npm run build` und `firebase deploy --only hosting`, am Handy testen.
 7. Erstes Thema „Kurvendiskussion" mit Aufgaben füllen.
 
 ## Offen für später
-Fortschrittsanzeige, Wiederholungs-Rhythmus, automatische Prüfung durch Claude, Export/Import.
+Wiederholungs-Rhythmus, automatische Prüfung durch Claude, Export. Schon umgesetzt: Fortschrittsanzeige, Import von Inhalten, Formel-Schnellknöpfe, Dunkelmodus.
