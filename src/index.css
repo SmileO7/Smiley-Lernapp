@@ -300,3 +300,15 @@ button[type="submit"] {
   flex: 1 1 calc(50% - 0.25rem);
   min-height: 3.25rem;
 }
+
+.anmeldung {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 24rem;
+}
+
+.fehler {
+  margin: 0;
+  color: var(--gefahr);
+}
