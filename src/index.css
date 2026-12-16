@@ -1,0 +1,302 @@
+:root {
+  --text: #1a1a1a;
+  --hintergrund: #ffffff;
+  --flaeche: #f3f4f6;
+  --rand: #c8ccd2;
+  --gedaempft: #555555;
+  --akzent: #2457d6;
+  --auf-akzent: #ffffff;
+  --gefahr: #b00020;
+  --ok: #1b6e2e;
+  --auf-ok: #ffffff;
+  --warn: #a15c00;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #e8eaed;
+    --hintergrund: #121418;
+    --flaeche: #1e2128;
+    --rand: #3a3f4a;
+    --gedaempft: #a0a6b0;
+    --akzent: #7aa2ff;
+    --auf-akzent: #0b1020;
+    --gefahr: #ff6b81;
+    --ok: #5fd07a;
+    --auf-ok: #08140b;
+    --warn: #f0a43c;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--akzent);
+  outline-offset: 2px;
+}
+
+body {
+  margin: 0;
+  padding: 1rem;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--hintergrund);
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+h1 {
+  font-size: 1.6rem;
+  margin: 0.5rem 0 1rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin: 1rem 0 0.5rem;
+}
+
+.formular {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.liste {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.liste li {
+  border: 1px solid var(--rand);
+  border-radius: 0.5rem;
+  background: var(--flaeche);
+  padding: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.knoepfe {
+  display: flex;
+  gap: 0.5rem;
+}
+
+input,
+button {
+  font: inherit;
+  padding: 0.6rem;
+  min-height: 2.75rem;
+}
+
+textarea,
+select {
+  font: inherit;
+  padding: 0.6rem;
+}
+
+input,
+textarea,
+select {
+  color: inherit;
+  background: var(--hintergrund);
+  border: 1px solid var(--rand);
+  border-radius: 0.5rem;
+}
+
+button {
+  color: inherit;
+  background: var(--flaeche);
+  border: 1px solid var(--rand);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(0.96);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button[type="submit"] {
+  color: var(--auf-akzent);
+  background: var(--akzent);
+  border-color: var(--akzent);
+}
+
+.themaname {
+  font-weight: bold;
+  font-size: 1.1rem;
+  text-align: left;
+  width: 100%;
+  overflow-wrap: anywhere;
+  color: var(--akzent);
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.themaname:hover:not(:disabled) {
+  text-decoration: underline;
+  filter: none;
+}
+
+.vorschau {
+  border: 1px dashed var(--rand);
+  border-radius: 0.5rem;
+  background: var(--hintergrund);
+  padding: 0.5rem;
+}
+
+.mathtext {
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.4rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.formel-block {
+  display: block;
+}
+
+.fortschritt progress {
+  width: 100%;
+  height: 0.9rem;
+  accent-color: var(--akzent);
+}
+
+.fortschritt p {
+  margin: 0.25rem 0 1rem;
+}
+
+.kopfzeile {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.etikett {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+}
+
+.etikett-neu {
+  color: var(--gedaempft);
+}
+
+.etikett-unsicher {
+  color: var(--warn);
+}
+
+.etikett-sitzt {
+  color: var(--ok);
+}
+
+.formelfeld {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.leiste {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  scrollbar-width: thin; /* schmalerer Scrollbalken */
+  position: sticky; /* bleibt beim Scrollen im Formular oben sichtbar */
+  top: 0;
+  z-index: 1;
+  background: var(--hintergrund);
+}
+
+/* Im Bearbeiten-Formular liegt die Leiste auf einer Karte mit Flächenfarbe. */
+.liste li .leiste {
+  background: var(--flaeche);
+}
+
+.leiste button {
+  flex: 0 0 auto;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0.3rem 0.6rem;
+}
+
+/* Die Leiste scrollt seitlich und würde einen außen liegenden Rahmen abschneiden. */
+.leiste button:focus-visible {
+  outline-offset: -3px;
+}
+
+.gefahr {
+  color: var(--gefahr);
+  background: var(--hintergrund);
+  border: 1px solid var(--gefahr);
+  border-radius: 0.25rem;
+  margin-left: auto; /* schiebt „Löschen" nach rechts, weg von „Ändern" */
+}
+
+.positiv {
+  color: var(--auf-ok);
+  background: var(--ok);
+  border: 1px solid var(--ok);
+  border-radius: 0.25rem;
+}
+
+.uebenkopf {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.gedaempft {
+  color: var(--gedaempft);
+}
+
+.aufgabenkarte {
+  border: 1px solid var(--rand);
+  border-radius: 0.5rem;
+  background: var(--flaeche);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.typ {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gedaempft);
+}
+
+.aufgabentext {
+  font-size: 1.2rem;
+  margin-top: 0.25rem;
+}
+
+.abschnitt {
+  font-size: 0.9rem;
+  margin: 1rem 0 0.25rem;
+  color: var(--gedaempft);
+}
+
+.knoepfe-gross {
+  margin-top: 1rem;
+}
+
+.knoepfe-gross button {
+  /* feste Basis statt 0, damit unterschiedlich dicke Rahmen die Breite nicht verschieben */
+  flex: 1 1 calc(50% - 0.25rem);
+  min-height: 3.25rem;
+}
